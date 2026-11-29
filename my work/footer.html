@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+.footer{
+background:linear-gradient(
+135deg,
+#001433, #01255F, #001433
+);
+color:#fff;
+padding:70px 8% 0;
+position:relative;
+overflow:hidden;
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1.3fr;
+gap:50px;
+padding-bottom:40px;
+}
+
+.footer-logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  text-align: left;
+  flex-wrap: nowrap;
+}
+
+.footer-logo-img {
+  width: 54px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.footer-logo-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.footer-logo-text h1 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #FE9601;
+  line-height: 1.15;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.footer-logo-text p {
+  font-size: 8.5px;
+  letter-spacing: 1px;
+  color: #FFFFFF;
+  font-weight: 500;
+  margin: 3px 0 0 0;
+  padding: 0;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.footer-about p{
+color:#d0d0d0;
+line-height:1.8;
+font-size:15px;
+margin-bottom:25px;
+}
+
+.social-icons{
+display:flex;
+gap:12px;
+}
+
+.social-icons a{
+width:42px;
+height:42px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+background:rgba(255,255,255,.08);
+color:#fff;
+text-decoration:none;
+transition:.4s;
+}
+
+.social-icons a:hover{
+background:#FE9601;
+transform:translateY(-5px);
+}
+
+.footer h3{
+font-size:20px;
+margin-bottom:25px;
+color:#FE9601;
+position:relative;
+}
+
+.footer h3::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-8px;
+width:40px;
+height:3px;
+background:#FE9601;
+}
+
+.footer-links ul{
+list-style:none;
+}
+
+.footer-links ul li{
+margin-bottom:12px;
+}
+
+.footer-links ul li a{
+text-decoration:none;
+color:#ddd;
+transition:.3s;
+}
+
+.footer-links ul li a:hover{
+color:#FE9601;
+padding-left:8px;
+}
+
+.contact-item{
+display:flex;
+align-items:flex-start;
+gap:12px;
+margin-bottom:18px;
+color:#ddd;
+}
+
+.contact-item i{
+color:#FE9601;
+font-size:18px;
+margin-top:3px;
+flex-shrink:0;
+width:18px;
+text-align:center;
+}
+
+.footer-bottom{
+border-top:1px solid rgba(255,255,255,.08);
+padding:25px 0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.footer-bottom p{
+color:#bbb;
+font-size:14px;
+}
+
+.footer-policy{
+display:flex;
+gap:25px;
+}
+
+.footer-policy a{
+text-decoration:none;
+color:#bbb;
+transition:.3s;
+}
+
+.footer-policy a:hover{
+color:#FE9601;
+}
+
+.scroll-top{
+position:absolute;
+right:30px;
+bottom:25px;
+width:55px;
+height:55px;
+border-radius:50%;
+background:#FE9601;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(255,140,26,.4);
+transition:.4s;
+}
+
+.scroll-top:hover{
+transform:translateY(-5px);
+}
+
+.scroll-top a{
+color:#fff;
+font-size:18px;
+text-decoration:none;
+}
+
+@media(max-width:992px){
+
+.footer-container{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media(max-width:768px){
+
+.footer-container{
+grid-template-columns:1fr;
+}
+
+.footer-bottom{
+flex-direction:column;
+text-align:center;
+}
+
+.footer-policy{
+justify-content:center;
+}
+
+.scroll-top{
+right:20px;
+bottom:20px;
+}
+
+}
+
+/* ==========================================================================
+   LUXURY BRAND LOGO POPUP MODAL
+   ========================================================================== */
+.footer-logo-area {
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.footer-logo-area:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+.brand-popup-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 16, 44, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 9999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-popup-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.brand-popup-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(1, 37, 95, 0.98) 0%, rgba(0, 20, 52, 0.99) 100%);
+  border: 1px solid rgba(254, 150, 1, 0.4);
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 50px rgba(254, 150, 1, 0.18);
+  max-width: 440px;
+  width: 90vw;
+  padding: 42px 24px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: translateY(20px) scale(0.95);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-popup-backdrop.active .brand-popup-card {
+  transform: translateY(0) scale(1);
+}
+
+.brand-popup-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(254, 150, 1, 0.3);
+  border-radius: 50%;
+  color: #FE9601;
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  outline: none;
+  z-index: 10;
+}
+
+.brand-popup-close:hover {
+  background: #FE9601;
+  color: #001433;
+  transform: rotate(90deg) scale(1.05);
+}
+
+.brand-popup-logo-showcase {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.brand-popup-logo {
+  max-width: 100%;
+  max-height: 360px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.65));
+}
+
+@media (max-width: 480px) {
+  .brand-popup-card {
+    padding: 36px 16px 24px;
+    border-radius: 20px;
+  }
+  .brand-popup-logo {
+    max-height: 280px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<footer class="footer">
+
+<div class="footer-container">
+
+<div class="footer-about">
+
+<div class="footer-logo-area" style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: nowrap;">
+  <img class="footer-logo-img" src="logo (2).png?v=5" alt="Logo" style="width: 54px; height: 40px; object-fit: contain; border-radius: 6px; border: none; outline: none; box-shadow: none; flex-shrink: 0;" onerror="this.src='logo.png'">
+  <div class="footer-logo-text" style="display: flex; flex-direction: column; justify-content: center; text-align: left;">
+    <h1 style="font-size: 21px; font-weight: 800; letter-spacing: 1px; color: #FE9601; line-height: 1.15; margin: 0; padding: 0; white-space: nowrap;">SRI RAJARAJESWARI</h1>
+    <p style="font-size: 8.5px; letter-spacing: 1px; color: #FFFFFF; font-weight: 500; margin: 3px 0 0 0; padding: 0; opacity: 0.9; white-space: nowrap;">ARCHITECTURE, INTERIORS & LANDSCAPING</p>
+  </div>
+</div>
+
+<p>
+We create beautiful, functional, and sustainable spaces
+that enhance the way you live and work.
+</p>
+
+<div class="social-icons">
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="https://www.instagram.com/srr_interiors_landscaping_6655?utm_source=qr&avpt=MWVwODNzaGJ6a21kcg==" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-pinterest-p"></i></a>
+<a href="#"><i class="fab fa-linkedin-in"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+</div>
+
+</div>
+
+<div class="footer-links">
+
+<h3>Quick Links</h3>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">About Us</a></li>
+<li><a href="#">Services</a></li>
+<li><a href="#">Projects</a></li>
+<li><a href="#">Blog</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+</div>
+
+<div class="footer-links">
+
+<h3>Our Services</h3>
+
+<ul>
+<li><a href="#">Architectural Design</a></li>
+<li><a href="#">Interior Design</a></li>
+<li><a href="#">Landscaping</a></li>
+<li><a href="#">Turnkey Projects</a></li>
+<li><a href="#">3D Visualization</a></li>
+</ul>
+
+</div>
+
+<div>
+
+<h3>Contact Us</h3>
+
+<div class="contact-item">
+<i class="fas fa-map-marker-alt"></i>
+<a href="https://www.google.com/maps/search/?api=1&query=Ramchandra+Nivas,+%23404+Vengal+Rao+Nagar,+Near+by+SR+Nagar+Metro+Station,+Hyderabad,+500038" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;" title="Click to view location in Google Maps"><span>Ramchandra Nivas, #404 Vengal Rao Nagar, Near by SR Nagar Metro Station, Hyderabad, PIN 500038</span></a>
+</div>
+
+<div class="contact-item">
+<i class="fas fa-phone-alt"></i>
+<a href="tel:8500585488" style="color: inherit; text-decoration: none;">+91 85005 85488</a>
+</div>
+
+<div class="contact-item" onclick="window.location.href='mailto:rrlivingdesigns@gmail.com?subject=Interior%20%26%20Architecture%20Inquiry%20-%20Sri%20Rajarajeswari'" style="cursor: pointer;">
+<i class="fas fa-envelope"></i>
+<a href="mailto:rrlivingdesigns@gmail.com?subject=Interior%20%26%20Architecture%20Inquiry%20-%20Sri%20Rajarajeswari" style="color: inherit; text-decoration: none;"><span>rrlivingdesigns@gmail.com</span></a>
+</div>
+
+<div class="contact-item">
+<i class="fas fa-clock"></i>
+<span>Mon - Sat: 9:00 AM - 7:00 PM (Sunday: Holiday)</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="scroll-top">
+<a href="#">↑</a>
+</div>
+
+</footer>
+
+<!-- Luxury Brand Logo Popup Modal (Logo Only Showcase) -->
+<div class="brand-popup-backdrop" id="brandLogoModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="brand-popup-card">
+    <button class="brand-popup-close" id="closeBrandModalBtn" aria-label="Close modal">&times;</button>
+    <div class="brand-popup-logo-showcase">
+      <img src="logo (2).png?v=5" alt="Sri Rajarajeswari Logo" class="brand-popup-logo" onerror="this.src='logo.png'">
+    </div>
+  </div>
+</div>
+
+<script>
+  (function initBrandLogoModal() {
+    const modal = document.getElementById('brandLogoModal');
+    const closeBtn = document.getElementById('closeBrandModalBtn');
+    const logoTriggers = document.querySelectorAll('.footer-logo-area, .footer-logo-img');
+
+    function openModal(e) {
+      if (e) e.preventDefault();
+      if (modal) {
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal() {
+      if (modal) {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+    }
+
+    logoTriggers.forEach(el => {
+      el.setAttribute('title', 'Click to view Sri Rajarajeswari Logo');
+      el.addEventListener('click', openModal);
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>

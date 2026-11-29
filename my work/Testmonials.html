@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testimonials Section</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f8f8f8;
+}
+
+/* ===========================
+   TESTIMONIAL SECTION
+=========================== */
+
+.testimonials{
+padding:100px 5%;
+background:#ffffff;
+text-align:center;
+overflow:hidden;
+}
+
+.subtitle{
+color:#FE9601;
+font-size:14px;
+font-weight:600;
+letter-spacing:2px;
+text-transform:uppercase;
+margin-bottom:15px;
+}
+
+.title{
+font-size:52px;
+font-weight:700;
+color:#111;
+margin-bottom:60px;
+}
+
+.slider-wrapper{
+max-width:1000px;
+margin:auto;
+position:relative;
+overflow:hidden;
+}
+
+.slider{
+display:flex;
+transition:0.8s ease;
+}
+
+.testimonial-card{
+min-width:100%;
+background:#fff;
+border-radius:20px;
+padding:40px;
+box-shadow:0 10px 40px rgba(0,0,0,0.08);
+display:flex;
+align-items:center;
+gap:30px;
+text-align:left;
+}
+
+.client-img{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+border:5px solid #f2f2f2;
+}
+
+.content{
+flex:1;
+}
+
+.quote{
+font-size:18px;
+line-height:1.8;
+color:#555;
+margin-bottom:25px;
+}
+
+.client-name{
+font-size:24px;
+font-weight:700;
+color:#111;
+}
+
+.location{
+color:#777;
+margin-top:5px;
+}
+
+.stars{
+color:#FE9601;
+font-size:20px;
+margin-bottom:15px;
+}
+
+/* Dots */
+
+.dots{
+margin-top:35px;
+display:flex;
+justify-content:center;
+gap:10px;
+}
+
+.dot{
+width:12px;
+height:12px;
+border-radius:50%;
+background:#d6d6d6;
+cursor:pointer;
+transition:.4s;
+}
+
+.dot.active{
+background:#FE9601;
+width:35px;
+border-radius:20px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.title{
+font-size:34px;
+}
+
+.testimonial-card{
+flex-direction:column;
+text-align:center;
+padding:30px;
+}
+
+.client-img{
+width:90px;
+height:90px;
+}
+
+.quote{
+font-size:16px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<section class="testimonials">
+
+<div class="subtitle">
+WHAT CLIENTS SAY
+</div>
+
+<h2 class="title">
+Trusted by Our Happy Clients
+</h2>
+
+<div class="slider-wrapper">
+
+<div class="slider" id="slider">
+
+<!-- CARD 1 -->
+
+<div class="testimonial-card">
+
+<img src="https://randomuser.me/api/portraits/men/32.jpg" class="client-img">
+
+<div class="content">
+
+<div class="stars">★★★★★</div>
+
+<p class="quote">
+Sri Rajarajeswari team transformed our dream into reality.
+Their professionalism, creativity and attention to detail
+were beyond our expectations.
+</p>
+
+<h3 class="client-name">Ramesh Kumar</h3>
+
+<p class="location">Bangalore</p>
+
+</div>
+
+</div>
+
+<!-- CARD 2 -->
+
+<div class="testimonial-card">
+
+<img src="https://randomuser.me/api/portraits/women/44.jpg" class="client-img">
+
+<div class="content">
+
+<div class="stars">★★★★★</div>
+
+<p class="quote">
+Excellent architecture and interior design services.
+The project was completed on time and the final output
+was simply outstanding.
+</p>
+
+<h3 class="client-name">Priya Sharma</h3>
+
+<p class="location">Hyderabad</p>
+
+</div>
+
+</div>
+
+<!-- CARD 3 -->
+
+<div class="testimonial-card">
+
+<img src="https://randomuser.me/api/portraits/men/55.jpg" class="client-img">
+
+<div class="content">
+
+<div class="stars">★★★★★</div>
+
+<p class="quote">
+The landscaping design completely changed the look
+of our villa. Highly recommended for premium projects.
+</p>
+
+<h3 class="client-name">Arjun Reddy</h3>
+
+<p class="location">Vijayawada</p>
+
+</div>
+
+</div>
+
+<!-- CARD 4 -->
+
+<div class="testimonial-card">
+
+<img src="https://randomuser.me/api/portraits/women/68.jpg" class="client-img">
+
+<div class="content">
+
+<div class="stars">★★★★★</div>
+
+<p class="quote">
+Very supportive team with innovative ideas.
+They delivered a beautiful home exactly as we imagined.
+</p>
+
+<h3 class="client-name">Sneha Patel</h3>
+
+<p class="location">Chennai</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="dots">
+
+<span class="dot active"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+let slider = document.getElementById("slider");
+let dots = document.querySelectorAll(".dot");
+
+let index = 0;
+
+function showSlide(){
+
+slider.style.transform =
+`translateX(-${index * 100}%)`;
+
+dots.forEach(dot=>{
+dot.classList.remove("active");
+});
+
+dots[index].classList.add("active");
+
+}
+
+setInterval(()=>{
+
+index++;
+
+if(index >= 4){
+index = 0;
+}
+
+showSlide();
+
+},3000);
+
+</script>
+
+</body>
+</html>

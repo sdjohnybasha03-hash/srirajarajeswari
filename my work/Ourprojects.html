@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Recent Work</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+        }
+
+        /* ==========================
+   PROJECTS SECTION
+========================== */
+
+        .projects-section {
+            background: linear-gradient(90deg, #001433, #01255F, #001433);
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .sub-title {
+            color: #FE9601;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .projects-section h2 {
+            color: #fff;
+            font-size: 58px;
+            margin-top: 15px;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        /* FILTER BUTTONS */
+
+        .project-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 60px;
+        }
+
+        .project-filter button {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, .15);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .4s;
+            font-size: 15px;
+        }
+
+        .project-filter button:hover,
+        .project-filter button.active {
+            background: #FE9601;
+            border-color: #FE9601;
+        }
+
+        /* GRID */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        /* CARD */
+
+        @keyframes projectFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: projectFadeIn 0.35s ease forwards;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: .6s;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -100%;
+            background: linear-gradient(transparent,
+                    rgba(0, 0, 0, .95));
+            padding: 25px;
+            transition: .4s ease;
+        }
+
+        .project-card:hover .overlay {
+            bottom: 0;
+        }
+
+        .overlay h3 {
+            color: #fff;
+            margin-bottom: 5px;
+            font-size: 20px;
+        }
+
+        .overlay p {
+            color: #FE9601;
+            font-size: 14px;
+        }
+
+        /* Lightbox Modal */
+        .project-lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 16, 44, 0.95);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 9999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .project-lightbox.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 960px;
+            width: 100%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: translateY(20px) scale(0.96);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .project-lightbox.active .lightbox-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -45px;
+            right: 0;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(254, 150, 1, 0.4);
+            color: #FE9601;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+            outline: none;
+        }
+
+        .lightbox-close:hover {
+            background: #FE9601;
+            color: #001433;
+            transform: rotate(90deg);
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(254, 150, 1, 0.2);
+            border: 1px solid rgba(254, 150, 1, 0.35);
+        }
+
+        .lightbox-meta {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .lightbox-meta h3 {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .lightbox-meta p {
+            color: #FE9601;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* BUTTON */
+
+        .project-btn {
+            margin-top: 50px;
+        }
+
+        .project-btn a {
+            display: inline-block;
+            text-decoration: none;
+            color: #FE9601;
+            border: 2px solid #FE9601;
+            padding: 16px 45px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: .4s;
+        }
+
+        .project-btn a:hover {
+            background: #FE9601;
+            color: #fff;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1200px) {
+
+            .projects-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            .projects-section h2 {
+                font-size: 40px;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width:576px) {
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-filter {
+                flex-direction: column;
+            }
+
+            .projects-section h2 {
+                font-size: 32px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="projects-section">
+
+        <div class="container">
+
+            <span class="sub-title">OUR PROJECTS</span>
+
+            <h2>Our Recent Work</h2>
+
+            <div class="project-filter" id="projectFilter">
+                <button class="active" data-filter="all">ALL</button>
+                <button data-filter="architecture">ARCHITECTURE</button>
+                <button data-filter="interiors">INTERIORS</button>
+                <button data-filter="landscaping">LANDSCAPING</button>
+                <button data-filter="turnkey">TURNKEY PROJECTS</button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid"></div>
+
+            <div class="project-btn">
+                <a href="index.html#contact" id="viewAllProjectsBtn">BOOK A DESIGN CONSULTATION</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Project Image Lightbox Modal -->
+    <div class="project-lightbox" id="projectLightbox" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="closeProjectLightbox" aria-label="Close project view">&times;</button>
+            <img src="" alt="" id="lightboxImg" class="lightbox-img">
+            <div class="lightbox-meta">
+                <h3 id="lightboxTitle"></h3>
+                <p id="lightboxType"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Real Projects Portfolio Data - Sri Rajarajeswari (35 Completed Projects)
+        const allProjectsData = [
+            // 1. Garden & Landscaping Projects (Strictly Landscaping & Outdoor!)
+            { id: 23, title: "Terrace Living Green Wall & Outdoor Garden", category: "landscaping", categories: ["all", "landscaping"], img: "project_23.jpg", type: "Terrace Vertical Living Wall & Planters" },
+            { id: 10, title: "Luxury Rooftop Garden & Cafe", category: "landscaping", categories: ["all", "landscaping"], img: "project_10.jpg", type: "Rooftop Garden & Cafe Landscape" },
+            { id: 11, title: "Scenic Lakeview Terrace & Pergola", category: "landscaping", categories: ["all", "landscaping"], img: "project_11.jpg", type: "Terrace Landscape & Pergola Garden" },
+            { id: 12, title: "Rooftop Bites Outdoor Garden Lounge", category: "landscaping", categories: ["all", "landscaping"], img: "project_12.jpg", type: "Vertical Garden & Open Air Lounge" },
+            { id: 31, title: "Bespoke Villa Landscape & Lawn Garden", category: "landscaping", categories: ["all", "landscaping"], img: "project1.png", type: "Residential Villa Landscape Garden" },
+
+            // 2. Architecture Projects (Strictly Architecture!)
+            { id: 30, title: "Dark Wood Slat Partition & Buddha Showcase", category: "architecture", categories: ["all", "architecture", "turnkey"], img: "project_30.jpg", type: "Architectural Slat Partition with Illumination" },
+            { id: 17, title: "Architectural Smoked Oak Flush Portal Door", category: "architecture", categories: ["all", "architecture"], img: "project_17.jpg", type: "Bespoke Architectural Door & Jamb" },
+            { id: 7, title: "Teak Wood & Fluted Glass Partition", category: "architecture", categories: ["all", "architecture", "turnkey"], img: "project_7.jpg", type: "Architectural Space Partition" },
+            { id: 33, title: "Contemporary Luxury Villa Elevation", category: "architecture", categories: ["all", "architecture"], img: "mywork.png", type: "Architectural Exterior Elevation" },
+            { id: 34, title: "Modern Residential Villa Architecture", category: "architecture", categories: ["all", "architecture"], img: "about1.png", type: "Spatial Architecture Planning" },
+            { id: 35, title: "Bespoke Villa Structural Architecture", category: "architecture", categories: ["all", "architecture"], img: "about2.png", type: "Structural & Facade Design" },
+
+            // 3. Interiors & Turnkey Execution Projects
+            { id: 32, title: "Luxury Contemporary Living Room", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "about3.png", type: "Bespoke Living Space & Ambient Lighting" },
+            { id: 28, title: "CNC Jali Om Backlit Mandir & Lotus Pooja Room", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_28.jpg", type: "CNC Jali Lotus Mandir with Backlit Om" },
+            { id: 26, title: "Traditional Teak Mandir with Backlit Lakshmi", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_26.jpg", type: "Pooja Mandir with Illuminated Panel" },
+            { id: 22, title: "Rose Gold Tinted Glass Crockery Showcase", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_22.jpg", type: "Profile Glass Display Cabinet & Lighting" },
+            { id: 16, title: "Minimalist Floating TV Console & Media Unit", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_16.jpg", type: "Custom Floating TV Entertainment Unit" },
+            { id: 18, title: "Modern Fluted Slate Grey Sliding Wardrobe", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_18.jpg", type: "Fluted Finish Sliding Wardrobe" },
+            { id: 20, title: "Chevron Teak Wood Wardrobe & Low Platform Suite", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_20.jpg", type: "Master Bedroom Wardrobe & Bed Suite" },
+            { id: 21, title: "Geometric Upholstered Headboard & King Bed", category: "interiors", categories: ["all", "interiors"], img: "project_21.jpg", type: "Luxury Upholstered Bedroom Suite" },
+            { id: 24, title: "Teal & White Chevron Modular Bedroom Wardrobe", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_24.jpg", type: "Bespoke Modular Storage Wardrobe" },
+            { id: 25, title: "Olive Green Abstract Geometric Wardrobe", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_25.jpg", type: "Dual-Tone Sliding Storage Wardrobe" },
+            { id: 27, title: "Charcoal Matte Geometric Sliding Wardrobe", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_27.jpg", type: "Full-Height Sliding Wardrobe & Ensuite" },
+            { id: 29, title: "Modern Mountain Chevron Dual-Tone Wardrobe", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_29.jpg", type: "Geometric Accent 4-Door Wardrobe" },
+            { id: 19, title: "Bespoke Rose Gold Spiral Chandelier", category: "interiors", categories: ["all", "interiors"], img: "project_19.jpg", type: "Contemporary Spiral Pendant Fixture" },
+            { id: 1, title: "Modern Geometric False Ceiling", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_1.jpg", type: "Designer POP Ceiling & Lighting" },
+            { id: 2, title: "Contemporary Linear Cove Ceiling", category: "interiors", categories: ["all", "interiors"], img: "project_2.jpg", type: "Architectural POP Cove Ceiling" },
+            { id: 3, title: "Dual-Tone Modular Wardrobe", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_3.jpg", type: "Custom Modular Wardrobe" },
+            { id: 4, title: "Gloss & Teak 4-Door Wardrobe", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_4.jpg", type: "Master Bedroom Storage Unit" },
+            { id: 5, title: "Teak Finish TV Entertainment Unit", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_5.jpg", type: "Living Room Feature Wall" },
+            { id: 6, title: "Veneer TV Panel & Pendant Accents", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_6.jpg", type: "Foyer & TV Feature Wall" },
+            { id: 8, title: "3D Hot Air Balloon Kids Suite", category: "interiors", categories: ["all", "interiors"], img: "project_8.jpg", type: "Thematic Kids Bedroom Interior" },
+            { id: 9, title: "Curved Executive Study Workstation", category: "interiors", categories: ["all", "interiors"], img: "project_9.jpg", type: "Bespoke Study Desk & Storage" },
+            { id: 13, title: "Pastel Mint Curved TV Console", category: "interiors", categories: ["all", "interiors"], img: "project_13.jpg", type: "Modern Entertainment Console" },
+            { id: 14, title: "Royal Leather Sectional Living Suite", category: "interiors", categories: ["all", "interiors"], img: "project_14.jpg", type: "Luxury Living Room Interior" },
+            { id: 15, title: "Custom TV Console & Display Showcase", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_15.jpg", type: "Turnkey Interior Showcase" }
+        ];
+
+        let currentFilter = "all";
+
+        function renderProjects() {
+            const container = document.getElementById("projectsGrid");
+            if (!container) return;
+            let filtered = currentFilter === "all"
+                ? allProjectsData
+                : allProjectsData.filter(p => (p.categories ? p.categories.includes(currentFilter) : p.category === currentFilter));
+            container.innerHTML = filtered.map(project => `
+      <div class="project-card" data-id="${project.id}" title="Click to view full photo">
+        <img src="${project.img}" alt="${project.title}" onerror="this.src='mywork.png'">
+        <div class="overlay">
+          <h3>${project.title}</h3>
+          <p>${project.type}</p>
+        </div>
+      </div>
+    `).join("");
+
+            container.querySelectorAll('.project-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const id = parseInt(card.getAttribute('data-id'));
+                    const proj = allProjectsData.find(p => p.id === id);
+                    if (proj) openProjectLightbox(proj);
+                });
+            });
+        }
+
+        function openProjectLightbox(proj) {
+            const lightbox = document.getElementById('projectLightbox');
+            const img = document.getElementById('lightboxImg');
+            const title = document.getElementById('lightboxTitle');
+            const type = document.getElementById('lightboxType');
+            if (!lightbox || !img) return;
+            img.src = proj.img;
+            img.alt = proj.title;
+            if (title) title.textContent = proj.title;
+            if (type) type.textContent = proj.type;
+            lightbox.classList.add('active');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectLightbox() {
+            const lightbox = document.getElementById('projectLightbox');
+            if (!lightbox) return;
+            lightbox.classList.remove('active');
+            lightbox.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('closeProjectLightbox')?.addEventListener('click', closeProjectLightbox);
+        document.getElementById('projectLightbox')?.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('projectLightbox')) closeProjectLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.getElementById('projectLightbox')?.classList.contains('active')) {
+                closeProjectLightbox();
+            }
+        });
+
+        const filterBtns = document.querySelectorAll("#projectFilter button");
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentFilter = btn.getAttribute("data-filter");
+                renderProjects();
+            });
+        });
+
+        renderProjects();
+    </script>
+
+    </div>
+
+    </section>
+
+</body>
+
+</html>

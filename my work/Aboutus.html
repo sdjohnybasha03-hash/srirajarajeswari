@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us Section</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#f8f8f8;
+}
+
+.about-section{
+padding:100px 8%;
+background:#fff;
+}
+
+.about-container{
+max-width:1400px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:80px;
+}
+
+/* LEFT CONTENT */
+
+.about-content{
+flex:1;
+}
+
+.about-tag{
+color:#FE9601;
+font-size:14px;
+font-weight:600;
+letter-spacing:2px;
+text-transform:uppercase;
+margin-bottom:20px;
+}
+
+.about-content h2{
+font-family:'Playfair Display',serif;
+font-size:58px;
+font-weight:700;
+line-height:1.2;
+color:#111;
+margin-bottom:30px;
+}
+
+.about-content p{
+font-size:18px;
+line-height:2;
+color:#666;
+margin-bottom:35px;
+max-width:550px;
+}
+
+.about-list{
+list-style:none;
+}
+
+.about-list li{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:22px;
+font-size:18px;
+font-weight:500;
+color:#444;
+}
+
+.check-icon{
+width:30px;
+height:30px;
+border:2px solid #FE9601;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#FE9601;
+font-size:16px;
+font-weight:bold;
+}
+
+.about-btn{
+margin-top:25px;
+padding:18px 40px;
+background:white;
+border:2px solid #d9d9d9;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.about-btn:hover{
+background:#FE9601;
+color:white;
+border-color:#FE9601;
+}
+
+/* RIGHT IMAGES */
+
+.about-gallery{
+flex:1;
+position:relative;
+display:flex;
+gap:20px;
+}
+
+.main-image{
+width:65%;
+height:560px;
+border-radius:8px;
+overflow:hidden;
+}
+
+.main-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.side-images{
+width:35%;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.side-image{
+height:270px;
+border-radius:8px;
+overflow:hidden;
+}
+
+.side-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.experience-box{
+position:absolute;
+bottom:-35px;
+left:50%;
+transform:translateX(-50%);
+background:#071b34;
+color:white;
+padding:25px 35px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+.experience-box h3{
+font-size:60px;
+font-weight:700;
+line-height:1;
+}
+
+.experience-box p{
+margin-top:10px;
+font-size:20px;
+line-height:1.5;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px){
+
+.about-container{
+flex-direction:column;
+}
+
+.about-content{
+text-align:center;
+}
+
+.about-content p{
+max-width:100%;
+}
+
+.about-list li{
+justify-content:center;
+}
+
+.about-gallery{
+width:100%;
+}
+
+}
+
+@media(max-width:768px){
+
+.about-section{
+padding:70px 20px;
+}
+
+.about-content h2{
+font-size:38px;
+}
+
+.about-content p{
+font-size:16px;
+}
+
+.about-gallery{
+flex-direction:column;
+}
+
+.main-image{
+width:100%;
+height:350px;
+}
+
+.side-images{
+width:100%;
+flex-direction:row;
+}
+
+.side-image{
+flex:1;
+height:180px;
+}
+
+.experience-box{
+position:relative;
+left:auto;
+bottom:auto;
+transform:none;
+margin-top:20px;
+}
+
+.experience-box h3{
+font-size:40px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<section class="about-section">
+
+<div class="about-container">
+
+<div class="about-content">
+
+<div class="about-tag">
+ABOUT US
+</div>
+
+<h2>
+Designing Spaces That Inspire
+</h2>
+
+<p>
+With years of experience in architectural design,
+interiors, and landscaping, Sri Rajarajeswari provides
+end-to-end solutions that combine aesthetics,
+innovation, and functionality.
+</p>
+
+<ul class="about-list">
+
+<li>
+<span class="check-icon">✓</span>
+Client-Centric Approach
+</li>
+
+<li>
+<span class="check-icon">✓</span>
+Quality & Timely Delivery
+</li>
+
+<li>
+<span class="check-icon">✓</span>
+Sustainable & Innovative Designs
+</li>
+
+</ul>
+
+<button class="about-btn">
+READ MORE ABOUT US
+</button>
+
+</div>
+
+<div class="about-gallery">
+
+<div class="main-image">
+<img src="about1.png" alt="">
+</div>
+
+<div class="side-images">
+
+<div class="side-image">
+<img src="about2.png" alt="">
+</div>
+
+<div class="side-image">
+<img src="abou3.png" alt="">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,3043 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sri Rajarajeswari | Architecture, Interiors & Landscaping</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #001433;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #001E4E;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #FE9601;
+      border-radius: 10px;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 15px 5%;
+      z-index: 1100;
+      background: rgba(0, 20, 52, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(254, 150, 1, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(0, 16, 44, 0.98);
+      border-bottom: 2px solid #FE9601;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      padding: 12px 5%;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-img {
+      width: 54px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      box-shadow: none;
+    }
+
+    .logo-text h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #FE9601;
+      line-height: 1.2;
+    }
+
+    .logo-text p {
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+      font-weight: 500;
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #f0f0f0;
+      font-weight: 500;
+      font-size: 14px;
+      transition: 0.25s;
+      letter-spacing: 0.3px;
+      position: relative;
+      padding-bottom: 5px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #FE9601;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active-link::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: #FE9601;
+    }
+
+    .nav-links a.active-link {
+      color: #FE9601;
+    }
+
+    .quote-nav-btn {
+      background: #FE9601;
+      border: none;
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: #001433;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.25s;
+      margin-left: 5px;
+    }
+
+    .quote-nav-btn:hover {
+      background: #E67E00;
+      transform: scale(1.02);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      font-size: 24px;
+      color: #FE9601;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* Hero Section - Clean, High-Clarity Background Image */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image: url('mywork.png');
+      background-size: cover;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+    }
+
+    .hero::before {
+      display: none;
+    }
+
+    .hero-main {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 95px 5% 40px 5%;
+      flex: 1;
+    }
+
+    .hero-left {
+      flex: 1.2;
+      color: white;
+      margin-top: -45px;
+    }
+
+    .excellence-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 20, 52, 0.65);
+      backdrop-filter: blur(10px);
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      border: 1px solid rgba(254, 150, 1, 0.45);
+      color: #FFD9A5;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-left h1 {
+      font-size: 70px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero-left h1 span {
+      color: #FE9601;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #ffffff;
+      max-width: 500px;
+      margin-bottom: 28px;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.8);
+      font-weight: 500;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #FE9601;
+      padding: 12px 30px;
+      border: none;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 50px;
+      color: #001433;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: #FFA333;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      padding: 12px 30px;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 50px;
+      color: white;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .btn-secondary:hover {
+      border-color: #FE9601;
+      background: rgba(254, 150, 1, 0.2);
+    }
+
+    .form-card {
+      flex: 0.85;
+      background: rgba(0, 20, 52, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 30px 28px;
+      margin-top: -20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(254, 150, 1, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    .form-card:hover {
+      background: rgba(0, 20, 52, 0.55);
+      border-color: rgba(254, 150, 1, 0.6);
+    }
+
+    .form-card h3 {
+      font-size: 30px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 5px;
+    }
+
+    .form-card h4 {
+      font-size: 18px;
+      color: #FE9601;
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+
+    .form-card input,
+    .form-card select,
+    .form-card textarea {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(254, 150, 1, 0.3);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      font-size: 14px;
+      color: white;
+      outline: none;
+      transition: 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .form-card input:focus,
+    .form-card select:focus,
+    .form-card textarea:focus {
+      border-color: #FE9601;
+      background: rgba(0, 0, 0, 0.7);
+      box-shadow: 0 0 0 2px rgba(254, 150, 1, 0.2);
+    }
+
+    .form-card textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .property-group {
+      margin-bottom: 18px;
+    }
+
+    .property-group label {
+      display: block;
+      font-size: 13px;
+      color: #FFD9A5;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .property-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .property-option {
+      flex: 1;
+      min-width: 70px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(254, 150, 1, 0.3);
+      border-radius: 12px;
+      padding: 10px 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .property-option input {
+      display: none;
+    }
+
+    .property-option span {
+      display: block;
+      color: #fff;
+    }
+
+    .property-option.selected {
+      background: #FE9601;
+      border-color: #FE9601;
+    }
+
+    .property-option.selected span {
+      color: #001433;
+      font-weight: 600;
+    }
+
+    .form-card button {
+      width: 100%;
+      background: #FE9601;
+      border: none;
+      padding: 14px;
+      font-weight: 800;
+      font-size: 15px;
+      border-radius: 40px;
+      color: #001433;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 10px;
+    }
+
+    .form-card button:hover {
+      background: #FFA333;
+      transform: scale(0.98);
+    }
+
+    .hero-features {
+      position: relative;
+      z-index: 2;
+      background: rgba(12, 20, 36, 0.85);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(254, 150, 1, 0.3);
+      padding: 40px 5%;
+      margin-top: auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .feature-item {
+      text-align: center;
+      padding: 15px 10px;
+      transition: all 0.3s ease;
+      border-radius: 16px;
+    }
+
+    .feature-item:hover {
+      background: rgba(254, 150, 1, 0.15);
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      width: 55px;
+      height: 55px;
+      background: rgba(254, 150, 1, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px auto;
+      transition: 0.3s;
+    }
+
+    .feature-item:hover .feature-icon {
+      background: #FE9601;
+      transform: scale(1.05);
+    }
+
+    .feature-icon i {
+      font-size: 26px;
+      color: #FE9601;
+      transition: 0.3s;
+    }
+
+    .feature-item:hover .feature-icon i {
+      color: #001433;
+    }
+
+    .feature-item h4 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+
+    .feature-item p {
+      font-size: 12px;
+      color: #D0D9F0;
+      line-height: 1.5;
+      max-width: 220px;
+      margin: 0 auto;
+    }
+
+    /* About Section */
+    .about-section {
+      padding: 80px 5%;
+      background: #ffffff;
+      color: #111;
+    }
+
+    .about-container {
+      max-width: 1400px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .about-content {
+      flex: 1;
+    }
+
+    .about-tag {
+      color: #FE9601;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .about-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: #111;
+      margin-bottom: 25px;
+      letter-spacing: -0.5px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .about-content h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: #FE9601;
+      border-radius: 4px;
+    }
+
+    .about-content p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 30px;
+      max-width: 550px;
+      margin-top: 20px;
+    }
+
+    .about-list {
+      list-style: none;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 16px;
+      font-weight: 500;
+      color: #222;
+    }
+
+    .check-icon {
+      width: 28px;
+      height: 28px;
+      border: 2px solid #FE9601;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FE9601;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .about-btn {
+      margin-top: 20px;
+      padding: 14px 35px;
+      background: white;
+      border: 2px solid #d9d9d9;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .3s;
+      border-radius: 50px;
+      color: #111;
+    }
+
+    .about-btn:hover {
+      background: #FE9601;
+      color: white;
+      border-color: #FE9601;
+    }
+
+    .about-gallery {
+      flex: 1;
+      position: relative;
+      display: flex;
+      gap: 15px;
+    }
+
+    .main-image {
+      width: 65%;
+      height: 480px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ddd;
+    }
+
+    .main-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .side-images {
+      width: 35%;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .side-image {
+      height: 230px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ddd;
+    }
+
+    .side-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .experience-box {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #071b34;
+      color: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .15);
+    }
+
+    .experience-box h3 {
+      font-size: 50px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .experience-box p {
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: white;
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: 100px 5%;
+      background: #fefcf8;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-header span {
+      color: #FE9601;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 60px;
+      margin-top: 15px;
+      color: #111827;
+    }
+
+    .line {
+      width: 70px;
+      height: 4px;
+      background: #FE9601;
+      margin: 15px auto;
+      border-radius: 10px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #eee;
+      transition: 0.4s;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-image {
+      height: 260px;
+      overflow: hidden;
+    }
+
+    .service-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .service-card:hover .service-image img {
+      transform: scale(1.05);
+    }
+
+    .icon-box {
+      width: 80px;
+      height: 80px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      left: 30px;
+      top: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      z-index: 2;
+    }
+
+    .card-content {
+      padding: 60px 30px 30px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: #111827;
+      margin-bottom: 15px;
+    }
+
+    .card-content p {
+      color: #6b7280;
+      line-height: 1.7;
+      font-size: 15px;
+      margin-bottom: 25px;
+      flex: 1;
+    }
+
+    .read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #111827;
+      font-weight: 600;
+      font-size: 15px;
+      transition: 0.2s;
+      margin-top: auto;
+      padding-top: 15px;
+      border-top: 1px dashed #e5e7eb;
+      width: fit-content;
+    }
+
+    .read-more:hover {
+      color: #FE9601;
+      gap: 14px;
+    }
+
+    /* Projects Section */
+    .projects-section {
+      background: linear-gradient(135deg, #001433, #01255F, #001433);
+      padding: 100px 5%;
+      text-align: center;
+    }
+
+    .projects-container {
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .sub-title {
+      color: #FE9601;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .projects-section h2 {
+      color: #fff;
+      font-size: 58px;
+      margin-top: 15px;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    .project-filter {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 60px;
+    }
+
+    .project-filter button {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, .25);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: .4s;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .project-filter button:hover,
+    .project-filter button.active {
+      background: #FE9601;
+      border-color: #FE9601;
+      color: #fff;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    @keyframes projectFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      animation: projectFadeIn 0.35s ease forwards;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: .6s;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -100%;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .95));
+      padding: 25px;
+      transition: .4s ease;
+    }
+
+    .project-card:hover .overlay {
+      bottom: 0;
+    }
+
+    .overlay h3 {
+      color: #fff;
+      margin-bottom: 5px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .overlay p {
+      color: #FE9601;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .project-btn {
+      margin-top: 50px;
+    }
+
+    /* Project Lightbox Modal */
+    .project-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 16, 44, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 9999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .project-lightbox.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 960px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-lightbox.active .lightbox-content {
+      transform: translateY(0) scale(1);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -45px;
+      right: 0;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(254, 150, 1, 0.4);
+      color: #FE9601;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s;
+      outline: none;
+    }
+
+    .lightbox-close:hover {
+      background: #FE9601;
+      color: #001433;
+      transform: rotate(90deg);
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(254, 150, 1, 0.2);
+      border: 1px solid rgba(254, 150, 1, 0.35);
+    }
+
+    .lightbox-meta {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .lightbox-meta h3 {
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.5px;
+    }
+
+    .lightbox-meta p {
+      color: #FE9601;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .project-btn a {
+      display: inline-block;
+      text-decoration: none;
+      color: #FE9601;
+      border: 2px solid #FE9601;
+      padding: 14px 42px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: .4s;
+      background: transparent;
+    }
+
+    .project-btn a:hover {
+      background: #FE9601;
+      color: #fff;
+    }
+
+    /* Get In Touch Section - With Detailed Information */
+    .get-in-touch {
+      padding: 80px 5%;
+      background: linear-gradient(135deg, #001433, #01255F);
+    }
+
+    .get-in-touch .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .get-in-touch h2 {
+      text-align: center;
+      font-size: 42px;
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      margin-bottom: 15px;
+    }
+
+    .get-in-touch>.container>p {
+      text-align: center;
+      color: #ccc;
+      margin-bottom: 50px;
+      font-size: 16px;
+    }
+
+    .touch-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    .touch-info {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 24px;
+      padding: 40px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(254, 150, 1, 0.2);
+    }
+
+    .touch-info h3 {
+      font-size: 28px;
+      color: #FE9601;
+      margin-bottom: 25px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .info-icon {
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
+      min-height: 54px;
+      max-width: 54px;
+      max-height: 54px;
+      flex: 0 0 54px;
+      aspect-ratio: 1 / 1;
+      background: rgba(254, 150, 1, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
+
+    .info-icon i {
+      font-size: 22px;
+      color: #FE9601;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .info-text h4 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .info-text p {
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    .map-address-link {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .map-address-link:hover {
+      color: #FE9601 !important;
+      text-decoration: underline;
+    }
+
+    .office-hours {
+      margin-top: 30px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .office-hours h4 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #FE9601;
+    }
+
+    .office-hours p {
+      color: #bbb;
+      margin-bottom: 8px;
+    }
+
+    .touch-form {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 24px;
+      padding: 40px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(254, 150, 1, 0.2);
+    }
+
+    .touch-form h3 {
+      font-size: 28px;
+      color: #FE9601;
+      margin-bottom: 25px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .touch-form input,
+    .touch-form textarea {
+      width: 100%;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(254, 150, 1, 0.3);
+      border-radius: 12px;
+      color: white;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .touch-form input:focus,
+    .touch-form textarea:focus {
+      border-color: #FE9601;
+    }
+
+    .touch-form button {
+      width: 100%;
+      background: #FE9601;
+      border: none;
+      padding: 15px;
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: 50px;
+      color: #001433;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .touch-form button:hover {
+      background: #E58500;
+      transform: scale(1.02);
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #001433, #01255F, #001433);
+      color: #fff;
+      padding: 70px 8% 30px;
+      position: relative;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.3fr;
+      gap: 50px;
+      padding-bottom: 40px;
+    }
+
+    .footer-logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      text-align: left;
+      flex-wrap: nowrap;
+    }
+
+    .footer-logo-img {
+      width: 54px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      flex-shrink: 0;
+    }
+
+    .footer-logo-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+    }
+
+    .footer-logo-text h1 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #FE9601;
+      line-height: 1.15;
+      margin: 0;
+      padding: 0;
+      white-space: nowrap;
+    }
+
+    .footer-logo-text p {
+      font-size: 8.5px;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+      font-weight: 500;
+      margin: 3px 0 0 0;
+      padding: 0;
+      opacity: 0.9;
+      white-space: nowrap;
+    }
+
+    .footer-about p {
+      color: #d0d0d0;
+      line-height: 1.8;
+      font-size: 14px;
+      margin: 20px 0 25px 0;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-icons a {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .08);
+      color: #fff;
+      text-decoration: none;
+      transition: .4s;
+    }
+
+    .social-icons a:hover {
+      background: #FE9601;
+      transform: translateY(-5px);
+    }
+
+    .footer h3 {
+      font-size: 20px;
+      margin-bottom: 25px;
+      color: #FE9601;
+      position: relative;
+    }
+
+    .footer h3::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 40px;
+      height: 3px;
+      background: #FE9601;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links ul li a {
+      text-decoration: none;
+      color: #ddd;
+      transition: .3s;
+    }
+
+    .footer-links ul li a:hover {
+      color: #FE9601;
+      padding-left: 8px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: #ddd;
+    }
+
+    .contact-item i {
+      color: #FE9601;
+      font-size: 18px;
+      margin-top: 3px;
+      flex-shrink: 0;
+      width: 18px;
+      text-align: center;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding: 25px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .footer-bottom p {
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    .footer-policy {
+      display: flex;
+      gap: 25px;
+    }
+
+    .footer-policy a {
+      text-decoration: none;
+      color: #bbb;
+      transition: .3s;
+    }
+
+    .footer-policy a:hover {
+      color: #FE9601;
+    }
+
+    /* WhatsApp Floating Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: 0.3s;
+      z-index: 1000;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    .whatsapp-float a {
+      color: white;
+      font-size: 32px;
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .hero-left h1 {
+        font-size: 55px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .touch-wrapper {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-left h1 {
+        font-size: 45px;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .about-content h2::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 12px 4%;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .logo-area {
+        max-width: calc(100% - 50px);
+        gap: 10px;
+      }
+
+      .logo-img {
+        width: 44px;
+        height: 34px;
+      }
+
+      .logo-text h1 {
+        font-size: 16px;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .logo-text p {
+        font-size: 7.5px;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        color: #FE9601;
+        cursor: pointer;
+        background: rgba(254, 150, 1, 0.12);
+        border: 1px solid rgba(254, 150, 1, 0.35);
+        border-radius: 8px;
+        margin-left: auto;
+        transition: all 0.25s;
+      }
+
+      .mobile-menu-btn:hover {
+        background: #FE9601;
+        color: #001433;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        background: rgba(0, 20, 52, 0.98);
+        border-radius: 12px;
+        border: 1px solid rgba(254, 150, 1, 0.3);
+        padding: 15px 0;
+        margin-top: 12px;
+        gap: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links a {
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+        font-size: 14px;
+      }
+
+      .quote-nav-btn {
+        margin: 8px auto 0 auto;
+        display: block;
+      }
+
+      .hero-main {
+        flex-direction: column;
+        padding: 95px 4% 40px 4%;
+        gap: 30px;
+      }
+
+      .hero-left {
+        width: 100%;
+        text-align: left;
+        margin-top: 0;
+      }
+
+      .excellence-badge {
+        padding: 5px 14px;
+        font-size: 12px;
+        border: 1px solid rgba(254, 150, 1, 0.45);
+        border-radius: 30px;
+        margin-bottom: 18px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .hero-left h1 {
+        font-size: 34px;
+        line-height: 1.18;
+        margin-bottom: 16px;
+      }
+
+      .hero-desc {
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 22px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+        width: 100%;
+      }
+
+      .hero-buttons .btn-primary,
+      .hero-buttons .btn-secondary {
+        flex: 1;
+        padding: 12px 14px;
+        font-size: 13px;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .form-card {
+        width: 100%;
+        padding: 24px 18px;
+        border-radius: 20px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-about {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .footer-logo-area {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: left;
+        margin: 0 auto 20px auto;
+      }
+
+      .footer-logo-img {
+        width: 44px;
+        height: 33px;
+        border: none;
+        outline: none;
+        box-shadow: none;
+      }
+
+      .footer-logo-text h1 {
+        font-size: 17px;
+        white-space: nowrap;
+        margin: 0;
+      }
+
+      .footer-logo-text p {
+        font-size: 7.5px;
+        white-space: nowrap;
+        margin: 2px 0 0 0;
+      }
+
+      .social-icons {
+        justify-content: center;
+      }
+
+      .contact-item {
+        justify-content: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .whatsapp-float {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+      }
+
+      .get-in-touch h2 {
+        font-size: 32px;
+      }
+
+      .touch-info,
+      .touch-form {
+        padding: 25px;
+      }
+
+      .info-item {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .info-icon {
+        margin: 0 auto 12px auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        padding: 10px 4%;
+      }
+
+      .logo-img {
+        width: 38px;
+        height: 29px;
+      }
+
+      .logo-text h1 {
+        font-size: 14px;
+        letter-spacing: 0.3px;
+      }
+
+      .logo-text p {
+        font-size: 6.5px;
+        letter-spacing: 0.3px;
+      }
+
+      .hero-main {
+        padding: 85px 4% 30px 4%;
+      }
+
+      .hero-left h1 {
+        font-size: 27px;
+        line-height: 1.2;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hero-buttons .btn-primary,
+      .hero-buttons .btn-secondary {
+        width: 100%;
+        display: block;
+      }
+
+      .excellence-badge {
+        font-size: 11px;
+        padding: 4px 10px;
+      }
+
+      .about-content h2 {
+        font-size: 28px;
+      }
+
+      .section-header h2 {
+        font-size: 32px;
+      }
+
+      .footer-logo-img {
+        width: 38px;
+        height: 28px;
+        border: none;
+        outline: none;
+        box-shadow: none;
+      }
+
+      .footer-logo-text h1 {
+        font-size: 15px;
+        white-space: nowrap;
+        margin: 0;
+      }
+
+      .footer-logo-text p {
+        font-size: 6.5px;
+        white-space: nowrap;
+        margin: 2px 0 0 0;
+      }
+    }
+
+    /* ==========================================================================
+       PREMIUM LUXURY INTERIOR DESIGN SPLASH SCREEN
+       Creative Direction: High-End Architecture & Interior Visualization
+       ========================================================================== */
+    .splash-luxury-stage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #001433;
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 1.2s cubic-bezier(0.65, 0, 0.35, 1),
+                  visibility 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .splash-luxury-stage.splash-finished {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Full-screen Luxury Interior Photography / 3D Visualization Viewport */
+    .splash-interior-viewport {
+      position: absolute;
+      inset: -5%;
+      width: 110%;
+      height: 110%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Optional Architectural Interior Video Stream */
+    .splash-interior-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Luxury Soft Snowfall Animation Canvas */
+    .splash-snow-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* High-Resolution Luxury Architectural Visual - Clean, Natural, Normal & Authentic */
+    .splash-interior-visual {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('about1.png');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      filter: none;
+      transform: none;
+    }
+
+    /* Soft Natural Vignette Overlay - Perfectly balanced and clean */
+    .splash-vignette-framing {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 16, 44, 0.22);
+      pointer-events: none;
+    }
+
+    /* Brand Curation Content Container - Elegant floating aesthetic with high legibility */
+    .splash-brand-curation {
+      position: relative;
+      z-index: 10;
+      max-width: 820px;
+      padding: 38px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-radius: 24px;
+      background: radial-gradient(ellipse at center, rgba(3, 8, 20, 0.45) 0%, rgba(3, 8, 20, 0.15) 70%, transparent 100%);
+      backdrop-filter: blur(2.5px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    /* Dignified Luxury Brand Logo Presentation (Normal, authentic non-circle badge) */
+    .splash-brand-logo-frame {
+      width: 160px;
+      height: 120px;
+      margin-bottom: 22px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: luxuryLogoReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+    }
+
+    .splash-brand-logo {
+      width: 156px;
+      height: 116px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 2px solid rgba(254, 150, 1, 0.85);
+      outline: none;
+      background: linear-gradient(145deg, rgba(1, 37, 95, 0.92) 0%, rgba(0, 18, 46, 0.96) 100%);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(254, 150, 1, 0.28);
+      padding: 12px 18px;
+      transition: all 0.35s ease;
+    }
+
+    @keyframes luxuryLogoReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1.0);
+      }
+    }
+
+    /* Tagline: CRAFTING LUXURY SPACES */
+    .splash-brand-tagline {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #E0C48A;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: luxuryTextFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.85s forwards;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Company Title: SRI RAJARAJESWARI */
+    .splash-brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #FAF6EF;
+      background: linear-gradient(135deg, #FFFFFF 15%, #E6CA92 55%, #FFFFFF 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: luxuryTextFade 1.3s cubic-bezier(0.16, 1, 0.3, 1) 1.0s forwards;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.85));
+    }
+
+    /* Subtitle: ARCHITECTURE • INTERIORS • LANDSCAPING */
+    .splash-brand-services {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 4px;
+      color: #CBD5E1;
+      text-transform: uppercase;
+      margin-bottom: 34px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: luxuryTextFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.15s forwards;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    @keyframes luxuryTextFade {
+      0% {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Minimal Champagne-Gold Loading Indicator */
+    .splash-loader-minimal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: luxuryTextFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.3s forwards;
+    }
+
+    .splash-progress-track {
+      width: 190px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .splash-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #A88647 0%, #F5DEB3 50%, #E6CA92 100%);
+      box-shadow: 0 0 10px rgba(230, 202, 146, 0.55);
+      border-radius: 4px;
+      transition: width 0.08s ease-out;
+    }
+
+    .splash-loader-caption {
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: rgba(230, 202, 146, 0.8);
+      font-weight: 500;
+    }
+
+    /* Mobile & Tablet Responsive Specifications */
+    @media (max-width: 768px) {
+      .splash-brand-curation {
+        width: 90%;
+        max-width: 520px;
+        padding: 28px 20px;
+      }
+      .splash-brand-title {
+        font-size: 26px;
+        letter-spacing: 2px;
+        line-height: 1.25;
+      }
+      .splash-brand-tagline {
+        font-size: 9.5px;
+        letter-spacing: 3px;
+      }
+      .splash-brand-services {
+        font-size: 9.5px;
+        letter-spacing: 2px;
+        margin-bottom: 24px;
+        line-height: 1.4;
+      }
+      .splash-brand-logo-frame {
+        width: 136px;
+        height: 102px;
+        margin-bottom: 16px;
+      }
+      .splash-brand-logo {
+        width: 132px;
+        height: 98px;
+        border-radius: 12px;
+        padding: 10px 14px;
+        border: 1.8px solid rgba(254, 150, 1, 0.85);
+      }
+      .splash-progress-track {
+        width: 150px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .splash-brand-curation {
+        width: 92%;
+        max-width: 360px;
+        padding: 22px 14px;
+      }
+      .splash-brand-title {
+        font-size: 21px;
+        letter-spacing: 1.5px;
+        line-height: 1.25;
+        margin-bottom: 8px;
+        word-break: break-word;
+      }
+      .splash-brand-tagline {
+        font-size: 8.5px;
+        letter-spacing: 2.5px;
+        margin-bottom: 8px;
+      }
+      .splash-brand-services {
+        font-size: 8.5px;
+        letter-spacing: 1.5px;
+        margin-bottom: 20px;
+        line-height: 1.4;
+      }
+      .splash-brand-logo-frame {
+        width: 116px;
+        height: 88px;
+        margin-bottom: 14px;
+      }
+      .splash-brand-logo {
+        width: 112px;
+        height: 84px;
+        border-radius: 10px;
+        padding: 8px 12px;
+        border: 1.5px solid rgba(254, 150, 1, 0.85);
+      }
+      .splash-progress-track {
+        width: 130px;
+      }
+      .splash-loader-caption {
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .splash-interior-visual,
+      .splash-lighting-ambience,
+      .splash-brand-logo-frame,
+      .splash-brand-tagline,
+      .splash-brand-title,
+      .splash-brand-services,
+      .splash-loader-minimal {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .splash-luxury-stage {
+        transition: opacity 0.5s ease;
+      }
+    }
+
+    /* ==========================================================================
+       LUXURY BRAND LOGO POPUP MODAL
+       ========================================================================== */
+    .logo-area,
+    .footer-logo-area {
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .logo-area:hover,
+    .footer-logo-area:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .brand-popup-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 16, 44, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 9999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .brand-popup-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .brand-popup-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(1, 37, 95, 0.98) 0%, rgba(0, 20, 52, 0.99) 100%);
+      border: 1px solid rgba(254, 150, 1, 0.4);
+      border-radius: 24px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 50px rgba(254, 150, 1, 0.18);
+      max-width: 440px;
+      width: 90vw;
+      padding: 42px 24px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transform: translateY(20px) scale(0.95);
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .brand-popup-backdrop.active .brand-popup-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .brand-popup-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(254, 150, 1, 0.3);
+      border-radius: 50%;
+      color: #FE9601;
+      font-size: 22px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      outline: none;
+      z-index: 10;
+    }
+
+    .brand-popup-close:hover {
+      background: #FE9601;
+      color: #001433;
+      transform: rotate(90deg) scale(1.05);
+    }
+
+    .brand-popup-logo-showcase {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .brand-popup-logo {
+      max-width: 100%;
+      max-height: 360px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.65));
+    }
+
+    @media (max-width: 480px) {
+      .brand-popup-card {
+        padding: 36px 16px 24px;
+        border-radius: 20px;
+      }
+      .brand-popup-logo {
+        max-height: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========== PREMIUM LUXURY INTERIOR SPLASH SCREEN ========== -->
+  <div class="splash-luxury-stage" id="splashScreen" aria-label="Sri Rajarajeswari Loading Screen">
+    <!-- Full-screen Luxury Interior Visualization Viewport -->
+    <div class="splash-interior-viewport">
+      <video class="splash-interior-video" id="splashInteriorVideo" autoplay muted loop playsinline onerror="this.style.display='none'">
+        <source src="splash.mp4" type="video/mp4">
+      </video>
+      <div class="splash-interior-visual" id="splashInteriorBg"></div>
+      <div class="splash-vignette-framing"></div>
+    </div>
+
+    <!-- Luxury Soft Snowfall Particle Canvas Layer -->
+    <canvas class="splash-snow-canvas" id="splashSnowCanvas"></canvas>
+
+    <!-- Centered Brand Curation Presentation -->
+    <div class="splash-brand-curation" id="splashCurationWrap">
+      <!-- Unmodified Authentic Brand Logo with Champagne Gold Aura -->
+      <div class="splash-brand-logo-frame">
+        <img src="logo (2).png?v=5" alt="Sri Rajarajeswari Logo" class="splash-brand-logo" id="splashBrandLogo" onerror="this.src='logo.png'">
+      </div>
+
+      <!-- Tagline -->
+      <div class="splash-brand-tagline">Crafting Luxury Spaces</div>
+
+      <!-- Company Title -->
+      <h1 class="splash-brand-title">Sri Rajarajeswari</h1>
+
+      <!-- Architectural Services -->
+      <p class="splash-brand-services">Architecture • Interiors • Landscaping</p>
+
+      <!-- Minimal Champagne-Gold Loading Indicator -->
+      <div class="splash-loader-minimal" role="progressbar" aria-label="Loading Sri Rajarajeswari Experience">
+        <div class="splash-progress-track">
+          <div class="splash-progress-bar" id="splashProgressBar"></div>
+        </div>
+        <span class="splash-loader-caption">Curating Spaces</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="navbar" id="mainNavbar">
+    <div class="logo-area">
+      <img class="logo-img" src="logo (2).png?v=5" alt="Logo" onerror="this.src='logo.png'">
+      <div class="logo-text">
+        <h1>SRI RAJARAJESWARI</h1>
+        <p>ARCHITECTURE, INTERIORS & LANDSCAPING</p>
+      </div>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" class="active-link">HOME</a>
+      <a href="#about">ABOUT US</a>
+      <a href="#servicesSection">SERVICES</a>
+      <a href="#projectsSection">PROJECTS</a>
+      <a href="#getInTouch">CONTACT</a>
+      <button class="quote-nav-btn" id="getQuoteBtnNav">GET A QUOTE</button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-main">
+      <div class="hero-left">
+        <h1>We Design <br> <span>Beautiful Spaces,</span> <br> You Live Better</h1>
+        <p class="hero-desc">Sri Rajarajeswari brings your dream spaces to life with creativity, functionality and
+          elegance.</p>
+        <div class="hero-buttons">
+          <button class="btn-primary" id="exploreProjectsBtn">EXPLORE PROJECTS</button>
+          <button class="btn-secondary" id="ourServicesBtn">OUR SERVICES</button>
+        </div>
+      </div>
+      <div class="form-card" id="contact">
+        <h3>Let's Build Something</h3>
+        <h4>Extraordinary • Call: <a href="tel:8500585488" style="color: #FE9601; text-decoration: none;">+91 85005 85488</a> / <a href="tel:9542907739" style="color: #FE9601; text-decoration: none;">+91 95429 07739</a></h4>
+        <form id="leadForm" onsubmit="return handleLeadFormSubmit(event)">
+          <input type="text" id="leadName" placeholder="Your Name" required>
+          <input type="tel" id="leadPhone" placeholder="Phone Number" required>
+          <input type="email" id="leadEmail" placeholder="Email Address" required>
+          <div class="property-group">
+            <label>Select Property Type</label>
+            <div class="property-options" id="propertyOptions">
+              <div class="property-option" data-value="1 BHK"><input type="radio" name="property" value="1 BHK"><span>1
+                  BHK</span></div>
+              <div class="property-option" data-value="2 BHK"><input type="radio" name="property" value="2 BHK"><span>2
+                  BHK</span></div>
+              <div class="property-option" data-value="3 BHK"><input type="radio" name="property" value="3 BHK"><span>3
+                  BHK</span></div>
+              <div class="property-option" data-value="3+ BHK"><input type="radio" name="property"
+                  value="3+ BHK"><span>3+ BHK</span></div>
+            </div>
+          </div>
+          <select id="leadService" required>
+            <option disabled selected>Select Service</option>
+            <option>Architecture</option>
+            <option>Interior Design</option>
+            <option>Landscape Design</option>
+            <option>Complete Execution</option>
+          </select>
+          <textarea id="leadMessage" placeholder="Your Message" rows="3"></textarea>
+          <button type="submit" id="leadSubmitBtn">SUBMIT</button>
+        </form>
+      </div>
+    </div>
+    <div class="hero-features">
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fa-solid fa-draw-polygon"></i></div>
+          <h4>Architectural Excellence</h4>
+          <p>Innovative and functional architectural solutions</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fa-solid fa-couch"></i></div>
+          <h4>Interior Designers</h4>
+          <p>Beautiful interiors tailored to your lifestyle</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fa-solid fa-tree"></i></div>
+          <h4>Landscape Design</h4>
+          <p>Green and sustainable landscaping solutions</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+          <h4>End-to-End Execution</h4>
+          <p>From concept to completion we handle it all</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="about-container">
+      <div class="about-content">
+        <div class="about-tag">ABOUT US</div>
+        <h2>Designing Spaces That Inspire</h2>
+        <p>With years of experience in architectural design, interiors, and landscaping, Sri Rajarajeswari provides
+          end-to-end solutions that combine aesthetics, innovation, and functionality.</p>
+        <ul class="about-list">
+          <li><span class="check-icon">✓</span> Client-Centric Approach</li>
+          <li><span class="check-icon">✓</span> Quality & Timely Delivery</li>
+          <li><span class="check-icon">✓</span> Sustainable & Innovative Designs</li>
+        </ul>
+        <button class="about-btn" id="readMoreBtn">READ MORE ABOUT US</button>
+      </div>
+      <div class="about-gallery">
+        <div class="main-image"><img src="about1.png" alt="Architecture"></div>
+        <div class="side-images">
+          <div class="side-image"><img src="about2.png" alt="Interior"></div>
+          <div class="side-image"><img src="about3.png" alt="Landscape"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section" id="servicesSection">
+    <div class="section-header"><span>OUR SERVICES</span>
+      <h2>What We Offer</h2>
+      <div class="line"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-image"><img src="mywork.png" alt="Architecture"></div>
+        <div class="icon-box"><svg width="50" height="50" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="8" width="4" height="12" fill="#FE9601" rx="1" />
+            <rect x="10" y="4" width="4" height="16" fill="#FF9933" rx="1" />
+            <rect x="16" y="6" width="4" height="14" fill="#FE9601" rx="1" />
+            <path d="M2 20H22" stroke="#FE9601" stroke-width="2" />
+          </svg></div>
+        <div class="card-content">
+          <h3>Architectural Design</h3>
+          <p>Creative and sustainable architectural designs tailored to your needs.</p><a href="#"
+            class="read-more">READ MORE →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-image"><img src="about1.png" alt="Interior"></div>
+        <div class="icon-box"><span style="font-size:48px; color:#FE9601;">🛋️</span></div>
+        <div class="card-content">
+          <h3>Interior Design</h3>
+          <p>Stylish and functional interiors that reflect your personality.</p><a href="#" class="read-more">READ MORE
+            →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-image"><img src="about2.png" alt="Landscaping"></div>
+        <div class="icon-box"><span style="font-size:48px; color:#FE9601;">🌳</span></div>
+        <div class="card-content">
+          <h3>Landscaping</h3>
+          <p>Beautiful landscapes that enhance nature and living.</p><a href="#" class="read-more">READ MORE →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-image"><img src="about3.png" alt="Turnkey"></div>
+        <div class="icon-box"><span style="font-size:48px; color:#FE9601;">🔑</span></div>
+        <div class="card-content">
+          <h3>Turnkey Projects</h3>
+          <p>End-to-end project execution with quality and timely delivery.</p><a href="#" class="read-more">READ MORE
+            →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="projects-section" id="projectsSection">
+    <div class="projects-container">
+      <span class="sub-title">OUR PROJECTS</span>
+      <h2>Our Recent Work</h2>
+      <div class="project-filter" id="projectFilter">
+        <button class="active" data-filter="all">ALL</button>
+        <button data-filter="architecture">ARCHITECTURE</button>
+        <button data-filter="interiors">INTERIORS</button>
+        <button data-filter="landscaping">LANDSCAPING</button>
+        <button data-filter="turnkey">TURNKEY PROJECTS</button>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+      <div class="project-btn"><a href="#" id="viewAllProjectsBtn">VIEW ALL PROJECTS</a></div>
+    </div>
+  </section>
+
+  <!-- Get In Touch Section - With Detailed Information -->
+  <section class="get-in-touch" id="getInTouch">
+    <div class="container">
+      <h2>Get In Touch</h2>
+      <p>Have a project in mind? Let's discuss and bring your vision to life.</p>
+      <div class="touch-wrapper">
+        <div class="touch-info">
+          <h3>Contact Information</h3>
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="info-text">
+              <h4>Visit Us</h4>
+              <p><a href="https://www.google.com/maps/search/?api=1&query=Ramchandra+Nivas,+%23404+Vengal+Rao+Nagar,+Near+by+SR+Nagar+Metro+Station,+Hyderabad,+500038" target="_blank" rel="noopener noreferrer" class="map-address-link" title="Click to view location in Google Maps">Ramchandra Nivas, #404 Vengal Rao Nagar, Near by SR Nagar Metro Station, Hyderabad, PIN 500038 <i class="fas fa-external-link-alt" style="font-size: 11px; margin-left: 6px; color: #FE9601;"></i></a></p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="info-text">
+              <h4>Call Us</h4>
+              <p><a href="tel:8500585488" style="color: inherit; text-decoration: none;">+91 85005 85488</a> / <a href="tel:9542907739" style="color: inherit; text-decoration: none;">+91 95429 07739</a></p>
+            </div>
+          </div>
+          <div class="info-item" onclick="window.location.href='mailto:rrlivingdesigns@gmail.com?subject=Interior%20%26%20Architecture%20Inquiry%20-%20Sri%20Rajarajeswari'" style="cursor: pointer;">
+            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+            <div class="info-text">
+              <h4>Email Us</h4>
+              <p><a href="mailto:rrlivingdesigns@gmail.com?subject=Interior%20%26%20Architecture%20Inquiry%20-%20Sri%20Rajarajeswari" style="color: inherit; text-decoration: none;">rrlivingdesigns@gmail.com</a></p>
+            </div>
+          </div>
+          <div class="office-hours">
+            <h4>Office Hours</h4>
+            <p>Monday - Saturday: 9:00 AM - 7:00 PM</p>
+            <p>Sunday: Closed (Holiday)</p>
+          </div>
+        </div>
+        <div class="touch-form">
+          <h3>Send Us a Message</h3>
+          <form id="touchForm" onsubmit="return handleTouchFormSubmit(event)">
+            <input type="text" placeholder="Your Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <input type="text" placeholder="Subject">
+            <textarea rows="4" placeholder="Tell us about your project..."></textarea>
+            <button type="submit">SUBMIT</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-about">
+        <div class="footer-logo-area" style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: nowrap;">
+          <img class="footer-logo-img" src="logo (2).png?v=5" alt="Logo" style="width: 54px; height: 40px; object-fit: contain; border-radius: 6px; border: none; outline: none; box-shadow: none; flex-shrink: 0;" onerror="this.src='logo.png'">
+          <div class="footer-logo-text" style="display: flex; flex-direction: column; justify-content: center; text-align: left;">
+            <h1 style="font-size: 21px; font-weight: 800; letter-spacing: 1px; color: #FE9601; line-height: 1.15; margin: 0; padding: 0; white-space: nowrap;">SRI RAJARAJESWARI</h1>
+            <p style="font-size: 8.5px; letter-spacing: 1px; color: #FFFFFF; font-weight: 500; margin: 3px 0 0 0; padding: 0; opacity: 0.9; white-space: nowrap;">ARCHITECTURE, INTERIORS & LANDSCAPING</p>
+          </div>
+        </div>
+        <p>We create beautiful, functional, and sustainable spaces that enhance the way you live and work.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/srr_interiors_landscaping_6655?utm_source=qr&avpt=MWVwODNzaGJ6a21kcg==" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#servicesSection">Services</a></li>
+          <li><a href="#projectsSection">Projects</a></li>
+          <li><a href="#getInTouch">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h3>Our Services</h3>
+        <ul>
+          <li><a href="#">Architectural Design</a></li>
+          <li><a href="#">Interior Design</a></li>
+          <li><a href="#">Landscaping</a></li>
+          <li><a href="#">Turnkey Projects</a></li>
+          <li><a href="#">3D Visualization</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact Us</h3>
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i><a href="https://www.google.com/maps/search/?api=1&query=Ramchandra+Nivas,+%23404+Vengal+Rao+Nagar,+Near+by+SR+Nagar+Metro+Station,+Hyderabad,+500038" target="_blank" rel="noopener noreferrer" class="map-address-link" title="Click to view location in Google Maps"><span>Ramchandra Nivas, #404 Vengal Rao Nagar, Near by SR Nagar Metro Station, Hyderabad, PIN 500038</span></a></div>
+        <div class="contact-item"><i class="fas fa-phone-alt"></i><a href="tel:8500585488" style="color: inherit; text-decoration: none;">+91 85005 85488</a></div>
+        <div class="contact-item" onclick="window.location.href='mailto:rrlivingdesigns@gmail.com?subject=Interior%20%26%20Architecture%20Inquiry%20-%20Sri%20Rajarajeswari'" style="cursor: pointer;"><i class="fas fa-envelope"></i><a href="mailto:rrlivingdesigns@gmail.com?subject=Interior%20%26%20Architecture%20Inquiry%20-%20Sri%20Rajarajeswari" style="color: inherit; text-decoration: none;"><span>rrlivingdesigns@gmail.com</span></a></div>
+        <div class="contact-item"><i class="fas fa-clock"></i><span>Mon - Sat: 9:00 AM - 7:00 PM (Sunday: Holiday)</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <div class="whatsapp-float">
+    <a href="https://wa.me/918500585488" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+
+  <!-- Luxury Brand Logo Popup Modal (Logo Only Showcase) -->
+  <div class="brand-popup-backdrop" id="brandLogoModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="brand-popup-card">
+      <button class="brand-popup-close" id="closeBrandModalBtn" aria-label="Close modal">&times;</button>
+      <div class="brand-popup-logo-showcase">
+        <img src="logo (2).png?v=5" alt="Sri Rajarajeswari Logo" class="brand-popup-logo" onerror="this.src='logo.png'">
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Image Lightbox Modal -->
+  <div class="project-lightbox" id="projectLightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="closeProjectLightbox" aria-label="Close project view">&times;</button>
+      <img src="" alt="" id="lightboxImg" class="lightbox-img">
+      <div class="lightbox-meta">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxType"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Property selector
+    const propertyOptions = document.querySelectorAll('.property-option');
+    propertyOptions.forEach(opt => {
+      opt.addEventListener('click', () => {
+        propertyOptions.forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        const radio = opt.querySelector('input');
+        if (radio) radio.checked = true;
+      });
+    });
+
+    // Real Projects Portfolio Data - Sri Rajarajeswari (35 Completed Projects)
+    const allProjectsData = [
+      // 1. Garden & Landscaping Projects (Strictly Landscaping & Outdoor!)
+      { id: 23, title: "Terrace Living Green Wall & Outdoor Garden", category: "landscaping", categories: ["all", "landscaping"], img: "project_23.jpg", type: "Terrace Vertical Living Wall & Planters" },
+      { id: 10, title: "Luxury Rooftop Garden & Cafe", category: "landscaping", categories: ["all", "landscaping"], img: "project_10.jpg", type: "Rooftop Garden & Cafe Landscape" },
+      { id: 11, title: "Scenic Lakeview Terrace & Pergola", category: "landscaping", categories: ["all", "landscaping"], img: "project_11.jpg", type: "Terrace Landscape & Pergola Garden" },
+      { id: 12, title: "Rooftop Bites Outdoor Garden Lounge", category: "landscaping", categories: ["all", "landscaping"], img: "project_12.jpg", type: "Vertical Garden & Open Air Lounge" },
+      { id: 31, title: "Bespoke Villa Landscape & Lawn Garden", category: "landscaping", categories: ["all", "landscaping"], img: "project1.png", type: "Residential Villa Landscape Garden" },
+
+      // 2. Architecture Projects (Strictly Architecture!)
+      { id: 30, title: "Dark Wood Slat Partition & Buddha Showcase", category: "architecture", categories: ["all", "architecture", "turnkey"], img: "project_30.jpg", type: "Architectural Slat Partition with Illumination" },
+      { id: 17, title: "Architectural Smoked Oak Flush Portal Door", category: "architecture", categories: ["all", "architecture"], img: "project_17.jpg", type: "Bespoke Architectural Door & Jamb" },
+      { id: 7, title: "Teak Wood & Fluted Glass Partition", category: "architecture", categories: ["all", "architecture", "turnkey"], img: "project_7.jpg", type: "Architectural Space Partition" },
+      { id: 33, title: "Contemporary Luxury Villa Elevation", category: "architecture", categories: ["all", "architecture"], img: "mywork.png", type: "Architectural Exterior Elevation" },
+      { id: 34, title: "Modern Residential Villa Architecture", category: "architecture", categories: ["all", "architecture"], img: "about1.png", type: "Spatial Architecture Planning" },
+      { id: 35, title: "Bespoke Villa Structural Architecture", category: "architecture", categories: ["all", "architecture"], img: "about2.png", type: "Structural & Facade Design" },
+
+      // 3. Interiors & Turnkey Execution Projects
+      { id: 32, title: "Luxury Contemporary Living Room", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "about3.png", type: "Bespoke Living Space & Ambient Lighting" },
+      { id: 28, title: "CNC Jali Om Backlit Mandir & Lotus Pooja Room", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_28.jpg", type: "CNC Jali Lotus Mandir with Backlit Om" },
+      { id: 26, title: "Traditional Teak Mandir with Backlit Lakshmi", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_26.jpg", type: "Pooja Mandir with Illuminated Panel" },
+      { id: 22, title: "Rose Gold Tinted Glass Crockery Showcase", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_22.jpg", type: "Profile Glass Display Cabinet & Lighting" },
+      { id: 16, title: "Minimalist Floating TV Console & Media Unit", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_16.jpg", type: "Custom Floating TV Entertainment Unit" },
+      { id: 18, title: "Modern Fluted Slate Grey Sliding Wardrobe", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_18.jpg", type: "Fluted Finish Sliding Wardrobe" },
+      { id: 20, title: "Chevron Teak Wood Wardrobe & Low Platform Suite", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_20.jpg", type: "Master Bedroom Wardrobe & Bed Suite" },
+      { id: 21, title: "Geometric Upholstered Headboard & King Bed", category: "interiors", categories: ["all", "interiors"], img: "project_21.jpg", type: "Luxury Upholstered Bedroom Suite" },
+      { id: 24, title: "Teal & White Chevron Modular Bedroom Wardrobe", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_24.jpg", type: "Bespoke Modular Storage Wardrobe" },
+      { id: 25, title: "Olive Green Abstract Geometric Wardrobe", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_25.jpg", type: "Dual-Tone Sliding Storage Wardrobe" },
+      { id: 27, title: "Charcoal Matte Geometric Sliding Wardrobe", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_27.jpg", type: "Full-Height Sliding Wardrobe & Ensuite" },
+      { id: 29, title: "Modern Mountain Chevron Dual-Tone Wardrobe", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_29.jpg", type: "Geometric Accent 4-Door Wardrobe" },
+      { id: 19, title: "Bespoke Rose Gold Spiral Chandelier", category: "interiors", categories: ["all", "interiors"], img: "project_19.jpg", type: "Contemporary Spiral Pendant Fixture" },
+      { id: 1, title: "Modern Geometric False Ceiling", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_1.jpg", type: "Designer POP Ceiling & Lighting" },
+      { id: 2, title: "Contemporary Linear Cove Ceiling", category: "interiors", categories: ["all", "interiors"], img: "project_2.jpg", type: "Architectural POP Cove Ceiling" },
+      { id: 3, title: "Dual-Tone Modular Wardrobe", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_3.jpg", type: "Custom Modular Wardrobe" },
+      { id: 4, title: "Gloss & Teak 4-Door Wardrobe", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_4.jpg", type: "Master Bedroom Storage Unit" },
+      { id: 5, title: "Teak Finish TV Entertainment Unit", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_5.jpg", type: "Living Room Feature Wall" },
+      { id: 6, title: "Veneer TV Panel & Pendant Accents", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_6.jpg", type: "Foyer & TV Feature Wall" },
+      { id: 8, title: "3D Hot Air Balloon Kids Suite", category: "interiors", categories: ["all", "interiors"], img: "project_8.jpg", type: "Thematic Kids Bedroom Interior" },
+      { id: 9, title: "Curved Executive Study Workstation", category: "interiors", categories: ["all", "interiors"], img: "project_9.jpg", type: "Bespoke Study Desk & Storage" },
+      { id: 13, title: "Pastel Mint Curved TV Console", category: "interiors", categories: ["all", "interiors"], img: "project_13.jpg", type: "Modern Entertainment Console" },
+      { id: 14, title: "Royal Leather Sectional Living Suite", category: "interiors", categories: ["all", "interiors"], img: "project_14.jpg", type: "Luxury Living Room Interior" },
+      { id: 15, title: "Custom TV Console & Display Showcase", category: "interiors", categories: ["all", "interiors", "turnkey"], img: "project_15.jpg", type: "Turnkey Interior Showcase" }
+    ];
+
+    let currentFilter = "all";
+    let showAllProjects = true;
+
+    function renderProjects() {
+      const container = document.getElementById("projectsGrid");
+      if (!container) return;
+      let filtered = currentFilter === "all"
+        ? allProjectsData
+        : allProjectsData.filter(p => (p.categories ? p.categories.includes(currentFilter) : p.category === currentFilter));
+      
+      const viewAllBtn = document.getElementById("viewAllProjectsBtn");
+      if (currentFilter === "all") {
+        if (viewAllBtn) {
+          viewAllBtn.style.display = "inline-block";
+          if (!showAllProjects) {
+            filtered = filtered.slice(0, 8);
+            viewAllBtn.textContent = "VIEW ALL (" + allProjectsData.length + ") PROJECTS";
+          } else {
+            viewAllBtn.textContent = "SHOW LESS";
+          }
+        }
+      } else {
+        if (viewAllBtn) {
+          viewAllBtn.style.display = "none";
+        }
+      }
+
+      container.innerHTML = filtered.map(project => `
+        <div class="project-card" data-id="${project.id}" style="cursor: pointer;" title="Click to view full photo">
+          <img src="${project.img}" alt="${project.title}" onerror="this.src='mywork.png'">
+          <div class="overlay">
+            <h3>${project.title}</h3>
+            <p>${project.type}</p>
+          </div>
+        </div>
+      `).join("");
+
+      // Add lightbox click event to all cards
+      container.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = parseInt(card.getAttribute('data-id'));
+          const proj = allProjectsData.find(p => p.id === id);
+          if (proj) openProjectLightbox(proj);
+        });
+      });
+    }
+
+    function openProjectLightbox(proj) {
+      const lightbox = document.getElementById('projectLightbox');
+      const img = document.getElementById('lightboxImg');
+      const title = document.getElementById('lightboxTitle');
+      const type = document.getElementById('lightboxType');
+      if (!lightbox || !img) return;
+      img.src = proj.img;
+      img.alt = proj.title;
+      if (title) title.textContent = proj.title;
+      if (type) type.textContent = proj.type;
+      lightbox.classList.add('active');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectLightbox() {
+      const lightbox = document.getElementById('projectLightbox');
+      if (!lightbox) return;
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeProjectLightbox')?.addEventListener('click', closeProjectLightbox);
+    document.getElementById('projectLightbox')?.addEventListener('click', (e) => {
+      if (e.target === document.getElementById('projectLightbox')) closeProjectLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('projectLightbox')?.classList.contains('active')) {
+        closeProjectLightbox();
+      }
+    });
+
+    const filterBtns = document.querySelectorAll("#projectFilter button");
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter");
+        renderProjects();
+      });
+    });
+
+    const viewAllBtn = document.getElementById("viewAllProjectsBtn");
+    if (viewAllBtn) {
+      viewAllBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        showAllProjects = !showAllProjects;
+        renderProjects();
+      });
+    }
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinksEl = document.getElementById('navLinks');
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => navLinksEl.classList.toggle('show'));
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinksEl.classList.remove('show')));
+
+    // Get Quote Form Submit -> Directly send to WhatsApp (+91 85005 85488)
+    window.handleLeadFormSubmit = function (e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+      const name = document.getElementById('leadName')?.value.trim() || '';
+      const phone = document.getElementById('leadPhone')?.value.trim() || '';
+      const email = document.getElementById('leadEmail')?.value.trim() || '';
+      const service = document.getElementById('leadService')?.value || 'Not specified';
+      const propertyType = document.querySelector('input[name="property"]:checked')?.value || 'Not selected';
+      const message = document.getElementById('leadMessage')?.value.trim() || 'No additional message';
+
+      const whatsappText =
+`*New Quote Request - Sri Rajarajeswari*
+────────────────────────
+👤 *Name:* ${name}
+📞 *Phone:* ${phone}
+📧 *Email:* ${email}
+🏠 *Property Type:* ${propertyType}
+🛠️ *Service:* ${service}
+💬 *Message:* ${message}
+────────────────────────`;
+
+      const phoneNumber = "918500585488";
+      const whatsappUrl = "https://api.whatsapp.com/send?phone=" + phoneNumber + "&text=" + encodeURIComponent(whatsappText);
+
+      // Direct window location redirect to WhatsApp
+      window.location.href = whatsappUrl;
+      return false;
+    };
+
+    // Contact Us Touch Form -> Send to WhatsApp (+91 85005 85488)
+    window.handleTouchFormSubmit = function (e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const form = document.getElementById('touchForm');
+      const inputs = form ? form.querySelectorAll('input, textarea') : [];
+      const name = inputs[0]?.value.trim() || '';
+      const email = inputs[1]?.value.trim() || '';
+      const phone = inputs[2]?.value.trim() || '';
+      const subject = inputs[3]?.value.trim() || 'General Inquiry';
+      const message = form?.querySelector('textarea')?.value.trim() || 'No message provided';
+
+      const whatsappText =
+`*New Contact Message - Sri Rajarajeswari*
+────────────────────────
+👤 *Name:* ${name}
+📞 *Phone:* ${phone}
+📧 *Email:* ${email}
+📌 *Subject:* ${subject}
+💬 *Message:* ${message}
+────────────────────────`;
+
+      const phoneNumber = "918500585488";
+      const whatsappUrl = "https://api.whatsapp.com/send?phone=" + phoneNumber + "&text=" + encodeURIComponent(whatsappText);
+
+      window.location.href = whatsappUrl;
+      return false;
+    };
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('mainNavbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+      const sections = ['home', 'about', 'servicesSection', 'projectsSection', 'getInTouch'];
+      const links = ['a[href="#home"]', 'a[href="#about"]', 'a[href="#servicesSection"]', 'a[href="#projectsSection"]', 'a[href="#getInTouch"]'];
+      const scrollPos = window.scrollY + 200;
+      sections.forEach((id, idx) => {
+        const section = document.getElementById(id);
+        const link = document.querySelector(links[idx]);
+        if (section && link) {
+          const start = section.offsetTop;
+          const end = start + section.offsetHeight;
+          if (scrollPos >= start && scrollPos < end) {
+            document.querySelectorAll('.nav-links a.active-link').forEach(l => l.classList.remove('active-link'));
+            link.classList.add('active-link');
+          }
+        }
+      });
+    });
+
+    // Button Events
+    document.getElementById('exploreProjectsBtn')?.addEventListener('click', () => document.getElementById('projectsSection')?.scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('ourServicesBtn')?.addEventListener('click', () => document.getElementById('servicesSection')?.scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('getQuoteBtnNav')?.addEventListener('click', () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('readMoreBtn')?.addEventListener('click', () => alert('📖 Sri Rajarajeswari delivers world-class architectural solutions.'));
+    document.querySelectorAll('.read-more').forEach(btn => btn.addEventListener('click', (e) => { e.preventDefault(); alert('Detailed service brochure coming soon.'); }));
+
+    // Direct Email Client Launch on Click
+    document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+      link.addEventListener('click', function () {
+        window.location.href = this.href;
+      });
+    });
+
+    // ==========================================================================
+    // LUXURY INTERIOR DESIGN CINEMATIC SPLASH CONTROLLER
+    // ==========================================================================
+    (function initLuxuryInteriorSplash() {
+      const splash = document.getElementById('splashScreen');
+      const progressBar = document.getElementById('splashProgressBar');
+      const curationWrap = document.getElementById('splashCurationWrap');
+      const interiorBg = document.getElementById('splashInteriorBg');
+      const interiorVideo = document.getElementById('splashInteriorVideo');
+      const snowCanvas = document.getElementById('splashSnowCanvas');
+
+      if (!splash) return;
+
+      if (interiorVideo) {
+        interiorVideo.play().catch(() => {});
+      }
+
+      // Gentle Luxury Snowfall Particle Effect
+      let snowRunning = true;
+      if (snowCanvas) {
+        const sCtx = snowCanvas.getContext('2d');
+        let sWidth = snowCanvas.width = window.innerWidth;
+        let sHeight = snowCanvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+          sWidth = snowCanvas.width = window.innerWidth;
+          sHeight = snowCanvas.height = window.innerHeight;
+        });
+
+        const flakes = [];
+        const isMobileScreen = window.innerWidth <= 600;
+        const flakeCount = isMobileScreen ? 45 : Math.min(85, Math.floor(window.innerWidth / 16));
+
+        // Theme-matched luxury golden snow & champagne crystal palettes (Exact #FE9601 Logo Match)
+        const themePalettes = [
+          { rgb: '254, 150, 1', glow: 'rgba(254, 150, 1, 0.95)' },    // Exact Logo Golden Orange (#FE9601)
+          { rgb: '255, 175, 40', glow: 'rgba(255, 165, 30, 0.9)' },   // Warm Amber Gold
+          { rgb: '255, 215, 125', glow: 'rgba(255, 195, 80, 0.8)' },  // Champagne Gold Accent
+          { rgb: '255, 245, 225', glow: 'rgba(255, 225, 140, 0.7)' }  // Luminous Pearl Snow
+        ];
+
+        for (let i = 0; i < flakeCount; i++) {
+          const palette = themePalettes[i % themePalettes.length];
+          const baseRadius = (Math.random() * 2.2 + 0.8) * (isMobileScreen ? 0.85 : 1.0);
+          flakes.push({
+            x: Math.random() * sWidth,
+            y: Math.random() * sHeight,
+            radius: baseRadius,
+            speedY: Math.random() * 0.75 + 0.35,
+            speedX: (Math.random() - 0.5) * 0.3,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: Math.random() * 0.02 + 0.008,
+            alpha: Math.random() * 0.55 + 0.4,
+            rgb: palette.rgb,
+            glow: palette.glow
+          });
+        }
+
+        function renderSnow() {
+          if (!snowRunning) return;
+          sCtx.clearRect(0, 0, sWidth, sHeight);
+
+          flakes.forEach(f => {
+            f.y += f.speedY;
+            f.sway += f.swaySpeed;
+            f.x += f.speedX + Math.sin(f.sway) * 0.45;
+
+            // Smooth recycle to top
+            if (f.y > sHeight + 6) {
+              f.y = -6;
+              f.x = Math.random() * sWidth;
+            }
+            if (f.x > sWidth + 6) f.x = -6;
+            if (f.x < -6) f.x = sWidth + 6;
+
+            sCtx.beginPath();
+            sCtx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+            sCtx.fillStyle = `rgba(${f.rgb}, ${f.alpha})`;
+            sCtx.shadowBlur = f.radius > 2 ? 8 : 4;
+            sCtx.shadowColor = f.glow;
+            sCtx.fill();
+          });
+
+          requestAnimationFrame(renderSnow);
+        }
+        renderSnow();
+      }
+
+      // Accessibility: Check reduced-motion preference
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Lock body scroll during initial splash presentation
+      document.body.style.overflow = 'hidden';
+
+      // Duration: 3.4 seconds for cinematic camera reveal, or immediate if reduced motion
+      const totalDuration = prefersReducedMotion ? 600 : 3400;
+      const intervalMs = 20;
+      const totalTicks = totalDuration / intervalMs;
+      let currentTick = 0;
+
+      function completeTransition() {
+        if (splash.classList.contains('splash-finished')) return;
+        snowRunning = false;
+
+        // Final transition: expand interior visual slightly & fade brand curation
+        if (interiorBg) {
+          interiorBg.style.transition = 'transform 1.4s cubic-bezier(0.25, 1, 0.5, 1), filter 1.4s ease';
+          interiorBg.style.transform = 'scale(1.08) translate3d(-1.5%, -0.8%, 0)';
+          interiorBg.style.filter = 'brightness(0.92) contrast(1.1) saturate(1.12)';
+        }
+
+        if (curationWrap) {
+          curationWrap.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+          curationWrap.style.opacity = '0';
+          curationWrap.style.transform = 'translateY(-10px)';
+        }
+
+        // Dissolve splash screen into homepage
+        setTimeout(() => {
+          splash.classList.add('splash-finished');
+          document.body.style.overflow = '';
+
+          setTimeout(() => {
+            splash.style.display = 'none';
+          }, 1300);
+        }, 450);
+      }
+
+      const progressTimer = setInterval(() => {
+        currentTick++;
+        const progress = Math.min(100, (currentTick / totalTicks) * 100);
+
+        // Smooth cubic-out easing for progress fill
+        const easedProgress = Math.pow(progress / 100, 0.85) * 100;
+
+        if (progressBar) {
+          progressBar.style.width = easedProgress.toFixed(1) + '%';
+        }
+
+        if (currentTick >= totalTicks) {
+          clearInterval(progressTimer);
+          if (progressBar) progressBar.style.width = '100%';
+          completeTransition();
+        }
+      }, intervalMs);
+    })();
+
+    // ==========================================================================
+    // LUXURY BRAND LOGO POPUP MODAL CONTROLLER
+    // ==========================================================================
+    (function initBrandLogoModal() {
+      const modal = document.getElementById('brandLogoModal');
+      const closeBtn = document.getElementById('closeBrandModalBtn');
+      const logoTriggers = document.querySelectorAll('.logo-area, .footer-logo-area, .logo-img, .footer-logo-img, #splashBrandLogo');
+
+      function openModal(e) {
+        if (e) e.preventDefault();
+        if (modal) {
+          modal.classList.add('active');
+          modal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      function closeModal() {
+        if (modal) {
+          modal.classList.remove('active');
+          modal.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        }
+      }
+
+      logoTriggers.forEach(el => {
+        el.setAttribute('title', 'Click to view Sri Rajarajeswari Logo');
+        el.addEventListener('click', openModal);
+      });
+
+      closeBtn?.addEventListener('click', closeModal);
+
+      // Close when clicking backdrop outside card
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      // Close on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal?.classList.contains('active')) {
+          closeModal();
+        }
+      });
+    })();
+
+    renderProjects();
+  </script>
+</body>
+
+</html>
